@@ -108,7 +108,7 @@ struct rbtree
         inc();
     }
 
-    rbtree(rbtree&& other)
+    rbtree(rbtree&& other) noexcept
         : rbtree{}
     {
         swap(*this, other);
@@ -121,13 +121,13 @@ struct rbtree
         return *this;
     }
 
-    rbtree& operator=(rbtree&& other)
+    rbtree& operator=(rbtree&& other) noexcept
     {
         swap(*this, other);
         return *this;
     }
 
-    friend void swap(rbtree& x, rbtree& y)
+    friend void swap(rbtree& x, rbtree& y) noexcept
     {
         using std::swap;
         swap(x.size, y.size);
