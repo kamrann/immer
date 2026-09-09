@@ -110,13 +110,13 @@ public:
         swap(a.impl_, b.impl_);
     }
 
-    box(box&& other) { swap(*this, other); }
+    box(box&& other) noexcept { swap(*this, other); }
     box(const box& other)
         : impl_(other.impl_)
     {
         impl_->inc();
     }
-    box& operator=(box&& other)
+    box& operator=(box&& other) noexcept
     {
         swap(*this, other);
         return *this;
